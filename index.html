@@ -7,7 +7,7 @@
 <meta name="description" content="A fast sudoku solver, compiled from C++ to WebAssembly, and a step-by-step replay of how it works.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
 <script>
   // light or dark: the visitor's saved choice, else the system's
   (() => { let t = null; try { t = localStorage.getItem('theme'); } catch {}
@@ -26,7 +26,7 @@
     --cell: min(9.6vw, 56px);
     --sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
     --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
-    --digits: 'Fraunces', 'Iowan Old Style', Georgia, serif;
+    --digits: 'Source Serif 4', 'Iowan Old Style', Georgia, serif;
     --primary: #1a3fbf; --primary-hover: #12308f; --teal-solid: #0b6b63; --teal-hover: #074f49; --teal-hover-tint: #cdeae5;
     --bar: #c2410c; --on-solid: #ffffff;
     --peer: #eef1fb; --focus: #cdd7fa; --cand: #dde4fb; --guesscell: #fff0c4; --pair: #fff5d6; --error-tint: #fde8e8;
@@ -112,7 +112,7 @@
   #grid input {
     width: var(--cell); height: var(--cell); box-sizing: border-box; margin: 0; padding: 0;
     border: 0; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); border-radius: 0;
-    background: transparent; text-align: center; font: 650 calc(var(--cell) * .6) var(--digits); font-variant-numeric: lining-nums;
+    background: transparent; text-align: center; font: 600 calc(var(--cell) * .58) var(--digits); font-variant-numeric: lining-nums;
     color: var(--ink); caret-color: transparent; cursor: pointer; outline: none;
     transition: background .15s ease, color .15s ease;
   }
@@ -138,7 +138,7 @@
   .oc.here.g::after { border-color: var(--guess); }
   .oc.here.x::after { border-color: var(--removed); }
   .oc .big { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
-    font: 650 calc(var(--cell) * .6) var(--digits); font-variant-numeric: lining-nums; line-height: 1; }
+    font: 600 calc(var(--cell) * .58) var(--digits); font-variant-numeric: lining-nums; line-height: 1; }
   .oc .big.clue { color: var(--ink); }
   .oc .big.forced { color: var(--deduced); font-weight: 500; }
   .oc .big.guess { color: var(--guess); font-weight: 500; }
