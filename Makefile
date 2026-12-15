@@ -24,7 +24,7 @@ SOTA_DATA = $(BUILD)/sota_data/data
 SOTA_SETS = puzzles2_17_clue puzzles3_magictour_top1465 puzzles6_forum_hardest_1106 puzzles5_forum_hardest_1905_11+ puzzles0_kaggle
 SOTA_OBJECTS = $(BUILD)/sota/tdoku.o $(BUILD)/sota/tdoku_util.o $(BUILD)/sota/jsolve.o $(BUILD)/sota/kudoku.o
 
-.PHONY: all test bench data watch sota verify parallel throughput paper short sea figs clean
+.PHONY: all test bench data watch sota verify parallel throughput paper short sea figs wasm clean
 
 all: $(BUILD)/test_sudokusolver $(BENCHES) $(BUILD)/gendata $(BUILD)/watch
 
@@ -150,6 +150,22 @@ $(BUILD)/sota/m4counters: bench/m4counters.cpp fastbandsolver.hpp $(SOTA_OBJECTS
 
 $(BUILD)/sota/throughput: bench/throughput.cpp fastbandsolver.hpp $(SOTA_OBJECTS)
 	$(CXX) $(CXXFLAGS) $(SOTA_FLAGS) -I$(TDOKU)/other $< $(SOTA_OBJECTS) -o $@
+
+# fastbandsolver as WebAssembly for a web page (web/sudoku_wasm.cpp). needs brew install llvm lld wasi-libc wasi-runtimes
+WASM_CXX ?= $(shell brew --prefix llvm 2>/dev/null)/bin/clang++
+WASI_SYSROOT ?= $(shell brew --prefix 2>/dev/null)/share/wasi-sysroot
+WASM_FLAGS = --target=wasm32-wasip1 --sysroot=$(WASI_SYSROOT) -std=c++20 -O3 -fno-exceptions -fno-rtti -mbulk-memory \
+	-nostartfiles -Wl,--no-entry -Wl,--strip-all -Wl,-z,stack-size=1048576
+# fastbandsolver.wasm: the solver. fastbandtrace.wasm: a step-by-step recording of it, for the page's replay
+wasm: $(BUILD)/web/fastbandsolver.wasm $(BUILD)/web/fastbandtrace.wasm
+
+$(BUILD)/web/fastbandsolver.wasm: web/sudoku_wasm.cpp fastbandsolver.hpp
+	@mkdir -p $(dir $@)
+	$(WASM_CXX) $(WASM_FLAGS) $< -o $@
+
+$(BUILD)/web/fastbandtrace.wasm: web/trace_wasm.cpp fastbandsolver.hpp
+	@mkdir -p $(dir $@)
+	$(WASM_CXX) $(WASM_FLAGS) $< -o $@
 
 clean:
 	rm -rf $(BUILD)
