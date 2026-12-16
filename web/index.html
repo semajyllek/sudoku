@@ -16,34 +16,34 @@
 <style>
   :root {
     --bg: #ffffff; --ink: #000000; --soft: #1a1a1a; --muted: #4a4a4a; --line: #8a8a8a; --faint: #cccccc; --wash: #f0f0f0;
-    --deduced: #5c5c5c;   /* placed by the rules: grey */
-    --guess: #000000;     /* placed by a guess: black italic on a grey cell */
-    --guess-tint: #e0e0e0;
+    --deduced: #1a3fbf;   /* placed by the rules */
+    --guess: #8f5400;     /* placed by a guess */
+    --guess-tint: #ffe29a;
     --teal: #000000; --teal-tint: #ffffff; --accent: #000000; --accent-tint: #f0f0f0;
-    --removed: #000000;   /* removed / dead end: struck through, solid black */
-    --row0: #d9d9d9; --row1: #b3b3b3; --row2: #8c8c8c;   /* the band's rows */
-    --row0-on: #d4d4d4; --row1-on: #a6a6a6; --row2-on: #787878;
+    --removed: #c41a1a;   /* removed / dead end */
+    --row0: #c9c0f0; --row1: #b5dcae; --row2: #ecd2a8;   /* the band's rows */
+    --row0-on: #a99be6; --row1-on: #8cc883; --row2-on: #dcb170;
     --cell: min(9.6vw, 56px);
     --sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
     --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
     --digits: 'Source Serif 4', 'Iowan Old Style', Georgia, serif;
     --primary: #000000; --primary-hover: #333333; --teal-solid: #000000; --teal-hover: #333333; --teal-hover-tint: #f0f0f0;
     --bar: #e9c64b; --on-bar: #000000; --on-solid: #ffffff;
-    --peer: #f2f2f2; --focus: #dcdcdc; --cand: #ebebeb; --guesscell: #d6d6d6; --pair: #f4f4f4; --error-tint: #f0f0f0;
-    --kept: #e0e0e0; --open-tint: #f2f2f2; --pm: #333333; --dim: #8a8a8a; --dimmer: #777777;
-    --tree-guess: #6a6a6a; --tree-other: #b0b0b0;
+    --peer: #eef1fb; --focus: #cdd7fa; --cand: #dde4fb; --guesscell: #fff0c4; --pair: #fff5d6; --error-tint: #fde8e8;
+    --kept: #d3dcfa; --open-tint: #eef1fb; --pm: #333333; --dim: #8a8a8a; --dimmer: #777777;
+    --tree-guess: #d99a12; --tree-other: #6d78a8;
     color-scheme: light;
   }
   :root[data-theme="dark"] {
     --bg: #000000; --ink: #ffffff; --soft: #e6e6e6; --muted: #b5b5b5; --line: #757575; --faint: #333333; --wash: #141414;
-    --deduced: #a3a3a3; --guess: #ffffff; --guess-tint: #2a2a2a; --removed: #ffffff;
-    --row0: #2e2e2e; --row1: #525252; --row2: #767676; --row0-on: #3a3a3a; --row1-on: #626262; --row2-on: #8c8c8c;
+    --deduced: #86a2ff; --guess: #f2b544; --guess-tint: #4a3a12; --removed: #ff6f6f;
+    --row0: #4a4278; --row1: #3c6136; --row2: #6b5430; --row0-on: #6c60b4; --row1-on: #4f8a47; --row2-on: #9c7640;
     --teal: #ffffff; --teal-tint: #000000; --accent: #ffffff; --accent-tint: #141414;
     --primary: #ffffff; --primary-hover: #cccccc; --teal-solid: #ffffff; --teal-hover: #cccccc; --teal-hover-tint: #1a1a1a;
     --on-solid: #000000;
-    --peer: #141414; --focus: #2e2e2e; --cand: #1c1c1c; --guesscell: #363636; --pair: #111111; --error-tint: #141414;
-    --kept: #2e2e2e; --open-tint: #141414; --pm: #cccccc; --dim: #8a8a8a; --dimmer: #8a8a8a;
-    --tree-guess: #a0a0a0; --tree-other: #5c5c5c;
+    --peer: #1d2433; --focus: #2a3a66; --cand: #1f2a48; --guesscell: #3d3115; --pair: #2f2812; --error-tint: #3a1a1a;
+    --kept: #2a3a66; --open-tint: #1c2232; --pm: #cccccc; --dim: #8a8a8a; --dimmer: #8a8a8a;
+    --tree-guess: #e3a72a; --tree-other: #8f9ad0;
     color-scheme: dark;
   }
   html, body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); }
@@ -123,7 +123,7 @@
     border-bottom: 3px solid var(--ink); }
   #grid input:nth-child(n + 73) { border-bottom: 0; }
   #grid input.peer { background: var(--peer); }
-  #grid input:focus { background: var(--focus); box-shadow: inset 0 0 0 2px var(--ink); }
+  #grid input:focus { background: var(--focus); box-shadow: inset 0 0 0 2px var(--deduced); }
   #grid input.solved { color: var(--deduced); font-weight: 500; animation: appear .4s ease both; }
   #grid input.clash { color: var(--bg); background: var(--removed); }
   @keyframes appear { from { opacity: 0; } }
@@ -135,21 +135,21 @@
   .watching #grid input { color: transparent !important; cursor: default; }
   .oc { position: relative; width: var(--cell); height: var(--cell); box-sizing: border-box; transition: background .2s; }
   .oc.cand { background: var(--cand); }
-  .oc.here::after { content: ''; position: absolute; inset: 2px; border: 3px solid var(--ink); }
-  .oc.here.g::after { border-style: dashed; }
-  .oc.here.x::after { border-style: dotted; }
+  .oc.here::after { content: ''; position: absolute; inset: 2px; border: 3px solid var(--deduced); }
+  .oc.here.g::after { border-color: var(--guess); }
+  .oc.here.x::after { border-color: var(--removed); }
   .oc .big { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
     font: 600 calc(var(--cell) * .58) var(--digits); font-variant-numeric: lining-nums; line-height: 1; }
   .oc .big.clue { color: var(--ink); }
   .oc .big.forced { color: var(--deduced); font-weight: 500; }
-  .oc .big.guess { color: var(--guess); font-weight: 600; font-style: italic; }
+  .oc .big.guess { color: var(--guess); font-weight: 500; }
   .oc.guesscell { background: var(--guesscell); }
   .oc .big.fresh { animation: fresh .5s ease both; }
   @keyframes fresh { from { opacity: 0; transform: scale(1.3); } }
   .oc .pm { position: absolute; inset: 3px; display: grid; grid-template: repeat(3, 1fr) / repeat(3, 1fr);
     font: 500 calc(var(--cell) * .22) var(--sans); line-height: 1; color: var(--pm); }
   .oc .pm span { display: flex; align-items: center; justify-content: center; }
-  .oc .pm .f { color: var(--ink); font-weight: 800; text-decoration: underline; }
+  .oc .pm .f { color: var(--deduced); font-weight: 800; }
   .oc .pm .gone { color: var(--removed); font-weight: 700; text-decoration: line-through; animation: gone 1.2s ease both; }
   @keyframes gone { from { opacity: 1; } to { opacity: .55; } }
   .oc .score { position: absolute; right: 1px; bottom: 0; font: 700 calc(var(--cell) * .2) var(--sans); color: var(--guess);
@@ -220,16 +220,16 @@
   .table3 .e { height: 28px; display: flex; align-items: center; justify-content: center; font-family: var(--mono);
     box-shadow: inset 0 0 0 1px var(--faint); color: var(--dim); }
   .table3 .e.one { color: var(--ink); font-weight: 700; box-shadow: inset 0 0 0 1px var(--line); }
-  .table3 .e.kept { background: var(--kept); box-shadow: inset 0 0 0 2px var(--ink); }
+  .table3 .e.kept { background: var(--kept); box-shadow: inset 0 0 0 2px var(--deduced); }
   .table3 .e.drop { background: var(--removed); color: var(--bg); box-shadow: none; }
   .table3 .t { grid-column: 1 / -1; font-family: var(--mono); font-size: 11.5px; color: var(--soft); margin-top: 4px; }
   .perms { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; }
   .perm { display: grid; grid-template-columns: repeat(3, 10px); gap: 1px; padding: 3px; }
   .perm i { width: 10px; height: 10px; box-shadow: inset 0 0 0 1px var(--faint); }
   .perm i.p { background: var(--line); }
-  .perm.fits i.p { background: var(--ink); }
-  .perm i.p.miss { background: var(--bg); box-shadow: inset 0 0 0 1.5px var(--ink); }
-  .perm.fits { box-shadow: 0 0 0 2px var(--ink); }
+  .perm.fits i.p { background: var(--deduced); }
+  .perm i.p.miss { background: var(--removed); }
+  .perm.fits { box-shadow: 0 0 0 2px var(--deduced); }
   .permcap { font-size: 14px; color: var(--muted); margin-top: 6px; }
 
   .scores { border-collapse: collapse; font-size: 15px; margin-top: 6px; }
@@ -266,18 +266,18 @@
   #tree, #memory { width: 100%; display: block; }
   #tree .edge { stroke: var(--faint); stroke-width: 1; }
   #tree .edge.seen { stroke: var(--line); }
-  #tree .edge.sol { stroke: var(--ink); stroke-width: 2.4; }
+  #tree .edge.sol { stroke: var(--deduced); stroke-width: 2; }
   #tree .node { fill: var(--bg); stroke: var(--faint); stroke-width: 1; cursor: pointer; }
   #tree .node.seen { fill: var(--tree-guess); stroke: none; }
   #tree .node.seen.other { fill: var(--tree-other); }
   #tree .node.dead { fill: var(--bg); stroke: var(--removed); stroke-width: 1.8; }
-  #tree .node.sol { fill: var(--ink); stroke: none; }
+  #tree .node.sol { fill: var(--deduced); stroke: none; }
   #tree .node.root { fill: var(--ink); stroke: none; }
   #tree .cur { fill: none; stroke: var(--ink); stroke-width: 2; }
   #memory .b0 { fill: var(--bg); stroke: var(--faint); stroke-width: .6; }
   #memory .b1.r0 { fill: var(--row0-on); } #memory .b1.r1 { fill: var(--row1-on); } #memory .b1.r2 { fill: var(--row2-on); }
   #memory .bp { fill: var(--ink); }
-  #memory .bx { fill: var(--bg); stroke: var(--ink); stroke-width: 1.4; }
+  #memory .bx { fill: var(--removed); }
   #memory text { font-family: var(--sans); font-size: 11px; font-weight: 500; fill: var(--muted); }
   #memory text.on { fill: var(--ink); font-weight: 700; }
   #memory .focus { fill: none; stroke: var(--ink); stroke-width: 2; }
@@ -378,9 +378,9 @@
         <svg id="tree" role="img" aria-label="The search tree"></svg>
         <details class="more">
           <summary>What am I looking at?</summary>
-          <div class="body">Each dot is a value tried in a cell, one level down each time. <b>Dark grey</b>: a guess.
-            <b>Light grey</b>: a two-candidate cell’s other value, tried once the first has failed, so forced rather than
-            guessed. <b>Hollow</b>: a dead end. <b>Solid, joined by heavy lines</b>: the path to the solution. The ring marks the position
+          <div class="body">Each dot is a value tried in a cell, one level down each time. <b>Amber</b>: a guess.
+            <b>Grey-blue</b>: a two-candidate cell’s other value, tried once the first has failed, so forced rather than
+            guessed. <b>Hollow red</b>: a dead end. <b>Blue</b>: the path to the solution. The ring marks the position
             being worked on; empty dots are still to come. Click a dot to jump to it.</div>
         </details>
       </figure>
@@ -390,8 +390,8 @@
         <details class="more">
           <summary>What am I looking at?</summary>
           <div class="body">The solver’s whole board: <code>valueToBand</code>, nine values by three bands, one integer
-            each. Every square is one bit: tinted where the value can still go, by its row in the band (light grey row 0,
-            mid grey row 1, dark grey row 2), solid where it has been placed, outlined at the moment it is removed. Bit 26 is on the
+            each. Every square is one bit: tinted where the value can still go, by its row in the band (purple row 0,
+            green row 1, tan row 2), black where it has been placed, red at the moment it is removed. Bit 26 is on the
             left, as in a C++ binary literal; within each band the strip reads row 2, row 1, row 0. The box marks the
             integer the current step works on.</div>
         </details>
