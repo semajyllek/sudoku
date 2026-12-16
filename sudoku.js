@@ -237,7 +237,7 @@
   buttons.solve.addEventListener('click', () => {
     stopWatching();
     const g = clues();
-    if (markClashes()) { setCaption('<em>No solution.</em> The clues shown inverted repeat a digit in a row, column or box.', true); return; }
+    if (markClashes()) { setCaption('<em>No solution.</em> The clues in red repeat a digit in a row, column or box.', true); return; }
     load(g);
     if (!w.solve()) { setCaption('<em>No solution.</em> These clues cannot all be kept at once.', true); return; }
     const sol = solution(), guesses = w.guesses(), count = w.count(2);
@@ -261,16 +261,16 @@
   const F = { kind: 0, digit: 1, band: 2, cell: 3, depth: 4, node: 5, parent: 6, choice: 7, other: 8, count: 9, score: 10,
               a: 11, b: 12, c: 13, d: 14, masks: 15, unsolved: 42, words: 45 };
   const STYLE = [
-    { name: 'clues placed', color: '#000000', h: 14 },
-    { name: 'band rule', color: '#b8b8b8', h: 7 },
-    { name: 'stack rule', color: '#8f8f8f', h: 7 },
-    { name: 'row single', color: '#5c5c5c', h: 10 },
-    { name: 'naked single', color: '#2e2e2e', h: 10 },
-    { name: 'guess', color: '#000000', h: 16 },
-    { name: 'back up', color: '#c4c4c4', h: 12 },
-    { name: 'dead end', color: '#000000', h: 16 },
-    { name: 'solved', color: '#000000', h: 18 },
-    { name: 'other value', color: '#a0a0a0', h: 12 },
+    { name: 'clues placed', color: '#111111', h: 14 },
+    { name: 'band rule', color: '#5a74e6', h: 7 },
+    { name: 'stack rule', color: '#1f8a7d', h: 7 },
+    { name: 'row single', color: '#1a3fbf', h: 10 },
+    { name: 'naked single', color: '#0f2470', h: 10 },
+    { name: 'guess', color: '#d99a12', h: 16 },
+    { name: 'back up', color: '#8c8c8c', h: 12 },
+    { name: 'dead end', color: '#c41a1a', h: 16 },
+    { name: 'solved', color: '#111111', h: 18 },
+    { name: 'other value', color: '#6d78a8', h: 12 },
   ];
   const OTHER_VALUE = 9;
   // a two-candidate cell's second value, tried only after the first failed: forced, not a guess
@@ -339,7 +339,7 @@
   buttons.watch.addEventListener('click', async () => {
     if (watching) { stopWatching(); return; }
     const g = clues();
-    if (markClashes()) { setCaption('<em>No solution.</em> The clues shown inverted repeat a digit in a row, column or box, so there is nothing to watch.', true); return; }
+    if (markClashes()) { setCaption('<em>No solution.</em> The clues in red repeat a digit in a row, column or box, so there is nothing to watch.', true); return; }
     if (!g.some(v => v)) { setCaption('Type some clues or make a new puzzle first.'); return; }
     try { await loadTracer(); } catch { setCaption('The replay could not be loaded in this browser.', true); return; }
     R = record(g);
@@ -449,7 +449,7 @@
 
   // Light and dark: the step colours used on the canvas and in the legend, and the toggle in the header bar
   const LIGHT = STYLE.map(s => s.color);
-  const DARK = ['#ffffff', '#474747', '#707070', '#a3a3a3', '#d1d1d1', '#ffffff', '#454545', '#ffffff', '#ffffff', '#5f5f5f'];
+  const DARK = ['#f1f1f1', '#8ea2ff', '#3fc2b0', '#86a2ff', '#c2cdff', '#f2b544', '#8d8d8d', '#ff6f6f', '#f1f1f1', '#8f9ad0'];
   const themeButton = $('theme');
   function applyTheme() {
     const dark = document.documentElement.dataset.theme === 'dark';
@@ -689,7 +689,7 @@
   const bandCellNames = (band, bits) => bitsOf(bits).map(bit => cellName(band * 27 + bit));
 
   // a 27-bit band mask drawn as in the paper: bit 26 on the left, the three rows apart, triads apart.
-  // before: bits it had a step ago are drawn solid. mark: bits to outline
+  // before: bits it had a step ago are drawn red. mark: bits to outline
   function strip(name, maskNow, { before = maskNow, mark = 0, tint = true } = {}) {
     let bits = '', nums = '';
     for (let r = 2; r >= 0; r--) {
@@ -740,7 +740,7 @@
     }
     if (union !== kept) console.warn('PERMUTATION_UNION drawn differs from the solver\'s', union, kept);
     const n = PERMUTATIONS.filter(p => { const q = 1 << p[0] | 1 << (3 + p[1]) | 1 << (6 + p[2]); return (bits & q) === q; }).length;
-    return html + `</div><div class="permcap">The six one-to-one pairings. ${n === 0 ? 'None fits' : n === 1 ? 'One fits' : `${n} fit`} (outlined and filled); a hollow square is a 0 that rules a pairing out. <code>PERMUTATION_UNION</code> is the union of the ones that fit.</div>`;
+    return html + `</div><div class="permcap">The six one-to-one pairings. ${n === 0 ? 'None fits' : n === 1 ? 'One fits' : `${n} fit`} (blue); a red square is a 0 that rules a pairing out. <code>PERMUTATION_UNION</code> is the union of the ones that fit.</div>`;
   }
 
   // what the step removed from the masks, as "value v at cell" pairs, grouped by value
@@ -817,7 +817,7 @@
         once in each band, so the bands pair one-to-one with the columns. ${cap(list(prunedPairs))} ${prunedPairs.length === 1 ? 'is' : 'are'} on no pairing,
         so ${digit + 1} goes from ${list(removed.map(x => cellName(x.c)))}.</p>
         <div class="detail"><div class="tables">${tables.join('')}</div>
-        <p class="permcap">Rows are bands, columns are the stack’s columns; a 1 means the band still has a candidate in that column. Outlined: on some pairing, kept. Solid: on none, cleared from every cell of that column in that band. Faded stacks changed nothing.</p>
+        <p class="permcap">Rows are bands, columns are the stack’s columns; a 1 means the band still has a candidate in that column. Blue: on some pairing, kept. Red: on none, cleared from every cell of that column in that band. Faded stacks changed nothing.</p>
         ${[0, 1, 2].map(bd => strip(maskName(digit, bd), mask(i, digit, bd), { before: mask(i - 1, digit, bd) })).join('')}</div>`;
     } else if (kind === KIND.ROW_SINGLE) {
       const placed = bandCellNames(band, a);
@@ -908,8 +908,8 @@
     playhead.style.left = `${(i + .5) / R.n * 100}%`;
     $('count').textContent = `step ${(i + 1).toLocaleString()} of ${R.n.toLocaleString()}`;
     setCaption(`A replay, slowed down: the solver’s ${R.n.toLocaleString()} steps on this puzzle take it ` +
-      `<em>${fmt(R.timing.us)} µs</em> in this browser. Small digits are the candidates still possible; grey digits are placed by ` +
-      `the rules, italic ones by guesses${R.truncated ? '. <em>The recording stops early</em>: it holds at most 25,000 steps' : ''}.`);
+      `<em>${fmt(R.timing.us)} µs</em> in this browser. Small digits are the candidates still possible; blue digits are placed by ` +
+      `the rules, amber ones by guesses${R.truncated ? '. <em>The recording stops early</em>: it holds at most 25,000 steps' : ''}.`);
   }
 
   buttons.generate.click();
